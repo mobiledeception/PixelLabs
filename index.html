@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelLabs • Create • Design • Inspire</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#07080f',
+                        cardBg: '#111424',
+                        neonCyan: '#00f2fe',
+                        neonPurple: '#a855f7',
+                        neonPink: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07080f;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(0, 242, 254, 0.12) 0%, transparent 40%);
+        }
+        .glass-panel {
+            background: rgba(17, 20, 36, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-border:hover {
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f243d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased selection:bg-neonCyan selection:text-darkBg">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="resetFilters()">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 border border-cyan-400/30 flex items-center justify-center shadow-lg p-1">
+                    <svg viewBox="0 0 110 130" class="w-full h-full drop-shadow-[0_0_8px_rgba(0,242,254,0.4)]">
+                        <path d="M12,8 H64 C92,8 106,24 106,48 C106,72 92,88 64,88 H42 V122 H12 Z M42,34 V62 H60 C72,62 78,56 78,48 C78,40 72,34 60,34 Z" fill="none" stroke="#00f2fe" stroke-width="4"/>
+                        <polygon points="12,8 42,8 28,36" fill="#ff2a2a"/>
+                        <polygon points="42,8 64,8 52,34 42,34" fill="#ff7b00"/>
+                        <polygon points="64,8 96,18 74,38 52,34" fill="#ffd000"/>
+                        <polygon points="96,18 106,48 78,48 74,38" fill="#52e022"/>
+                        <polygon points="106,48 94,78 72,60 78,48" fill="#00d285"/>
+                        <polygon points="94,78 64,88 55,62 72,60" fill="#0095ff"/>
+                        <polygon points="12,8 28,36 12,62" fill="#e6005c"/>
+                        <polygon points="28,36 42,34 42,62 12,62" fill="#b800e6"/>
+                        <polygon points="12,62 42,62 26,92" fill="#7000ff"/>
+                        <polygon points="42,62 64,88 42,88" fill="#0066ff"/>
+                        <polygon points="12,62 26,92 12,122" fill="#4b00b5"/>
+                        <polygon points="26,92 42,88 42,122 12,122" fill="#2b4cff"/>
+                    </svg>
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight text-white">PixelLabs</span>
+            </div>
+
+            <button onclick="openModal('postModal')" class="bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-300 hover:to-purple-400 text-slate-950 font-bold px-4 py-2 rounded-xl shadow-lg shadow-cyan-500/20 transition transform hover:scale-105 active:scale-95 flex items-center gap-2 text-sm sm:text-base">
+                <i class="fa-solid fa-plus"></i>
+                <span>Post a Game</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section -->
+    <header class="relative overflow-hidden border-b border-white/10 bg-[#05060b]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-purple-900/30 bg-[#03040a]">
+                <!-- Exact SVG Recreation of Banner_4.jpeg so it always renders in single-file mode -->
+                <svg viewBox="0 0 1200 480" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+                            <stop offset="0%" stop-color="#131633"/>
+                            <stop offset="55%" stop-color="#070917"/>
+                            <stop offset="100%" stop-color="#020308"/>
+                        </radialGradient>
+                        <radialGradient id="purpleSpot" cx="25%" cy="25%" r="35%">
+                            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="cyanSpot" cx="80%" cy="65%" r="35%">
+                            <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <filter id="strongCyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="7" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="screenStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ec4899"/>
+                            <stop offset="50%" stop-color="#8b5cf6"/>
+                            <stop offset="100%" stop-color="#00f2fe"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Deep Space Background -->
+                    <rect width="1200" height="480" fill="url(#bgGlow)"/>
+                    <rect width="1200" height="480" fill="url(#purpleSpot)"/>
+                    <rect width="1200" height="480" fill="url(#cyanSpot)"/>
+
+                    <!-- Ambient Particle Dots -->
+                    <g opacity="0.6">
+                        <circle cx="95" cy="145" r="2" fill="#a855f7"/><circle cx="320" cy="410" r="2.5" fill="#00f2fe"/>
+                        <circle cx="480" cy="40" r="2" fill="#ec4899"/><circle cx="710" cy="435" r="2" fill="#a855f7"/>
+                        <circle cx="1110" cy="95" r="2.5" fill="#00f2fe"/><circle cx="240" cy="390" r="1.5" fill="#f43f5e"/>
+                        <circle cx="880" cy="35" r="2" fill="#38bdf8"/><circle cx="1010" cy="255" r="2" fill="#c084fc"/>
+                    </g>
+
+                    <!-- Floating Envelopes / Nodes -->
+                    <g stroke="#a855f7" stroke-width="1.5" fill="#130f2b" filter="url(#neonGlow)">
+                        <rect x="85" y="102" width="18" height="13" rx="2"/>
+                        <polyline points="85,102 94,109 103,102" fill="none"/>
+                        <rect x="556" y="158" width="22" height="16" rx="2"/>
+                        <polyline points="556,158 567,167 578,158" fill="none"/>
+                        <rect x="302" y="325" width="18" height="13" rx="2" stroke="#ec4899"/>
+                        <polyline points="302,325 311,332 320,325" fill="none" stroke="#ec4899"/>
+                    </g>
+
+                    <!-- Top-Left: Unity C# Code Window -->
+                    <g transform="translate(142, 26) skewY(3)" filter="url(#neonGlow)">
+                        <rect x="0" y="0" width="286" height="142" rx="8" fill="#090c1d" stroke="url(#screenStroke)" stroke-width="2"/>
+                        <line x1="0" y1="20" x2="286" y2="20" stroke="#3b3663" stroke-width="1"/>
+                        <circle cx="12" cy="10" r="3" fill="#ff5f56"/><circle cx="22" cy="10" r="3" fill="#ffbd2e"/><circle cx="32" cy="10" r="3" fill="#27c93f"/>
+                        <polygon points="270,6 278,10 270,14" fill="#38bdf8"/>
+                        <g font-family="monospace" font-size="9.5">
+                            <text x="12" y="34" fill="#475569">11</text><text x="34" y="34" fill="#c084fc">using <tspan fill="#e2e8f0">UnityEngine;</tspan></text>
+                            <text x="12" y="49" fill="#475569">12</text><text x="34" y="49" fill="#38bdf8">public class <tspan fill="#4ade80">Player</tspan> : <tspan fill="#38bdf8">MonoBehaviour</tspan> {</text>
+                            <text x="12" y="64" fill="#475569">13</text><text x="46" y="64" fill="#c084fc">void <tspan fill="#facc15">update</tspan>() {</text>
+                            <text x="12" y="78" fill="#475569">14</text><text x="58" y="78" fill="#e2e8f0">!Move();</text>
+                            <text x="12" y="91" fill="#475569">15</text><text x="46" y="91" fill="#e2e8f0">}</text>
+                            <text x="12" y="106" fill="#475569">16</text><text x="46" y="106" fill="#c084fc">void <tspan fill="#facc15">move</tspan>() {</text>
+                            <text x="12" y="120" fill="#475569">17</text><text x="58" y="120" fill="#4ade80">// Move player</text>
+                            <text x="12" y="133" fill="#475569">18</text><text x="46" y="133" fill="#e2e8f0">}</text>
+                        </g>
+                    </g>
+
+                    <!-- Top-Center: Neon Flowchart -->
+                    <g transform="translate(475, 42)" filter="url(#neonGlow)">
+                        <path d="M85,12 H152 V42 M65,24 V36 H25 V52 M50,62 H75 M115,62 H135 M152,58 V96 H120 M25,74 V96 H78" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+                        <rect x="45" y="2" width="42" height="20" rx="4" fill="#1e1145" stroke="#a855f7" stroke-width="2"/>
+                        <line x1="54" y1="9" x2="78" y2="9" stroke="#e9d5ff" stroke-width="2"/><line x1="54" y1="15" x2="70" y2="15" stroke="#c084fc" stroke-width="1.5"/>
+                        <rect x="4" y="52" width="44" height="20" rx="4" fill="#0c2442" stroke="#00f2fe" stroke-width="2"/>
+                        <line x1="12" y1="59" x2="38" y2="59" stroke="#bae6fd" stroke-width="2"/><line x1="12" y1="65" x2="30" y2="65" stroke="#38bdf8" stroke-width="1.5"/>
+                        <polygon points="95,48 118,62 95,76 72,62" fill="#2a1045" stroke="#ec4899" stroke-width="2"/>
+                        <line x1="86" y1="62" x2="104" y2="62" stroke="#fbcfe8" stroke-width="2"/>
+                        <rect x="132" y="36" width="38" height="22" rx="4" fill="#131c4a" stroke="#6366f1" stroke-width="2"/>
+                        <circle cx="95" cy="96" r="13" fill="#3b0d28" stroke="#f43f5e" stroke-width="2"/>
+                        <path d="M95,91 V101 M90,96 H100" stroke="#fda4af" stroke-width="2"/>
+                        <rect x="132" y="86" width="40" height="20" rx="4" fill="#191345" stroke="#8b5cf6" stroke-width="2"/>
+                    </g>
+
+                    <!-- Top-Right: 3D Modeling Viewport -->
+                    <g transform="translate(715, 24) skewY(4)" filter="url(#neonGlow)">
+                        <rect x="0" y="0" width="248" height="145" rx="8" fill="#090c1d" stroke="url(#screenStroke)" stroke-width="2"/>
+                        <line x1="0" y1="18" x2="248" y2="18" stroke="#3b3663" stroke-width="1"/>
+                        <circle cx="10" cy="9" r="2.5" fill="#ff5f56"/><circle cx="19" cy="9" r="2.5" fill="#ffbd2e"/><circle cx="28" cy="9" r="2.5" fill="#27c93f"/>
+                        <!-- Perspective Grid -->
+                        <g stroke="#29244d" stroke-width="1">
+                            <line x1="35" y1="115" x2="185" y2="115"/><line x1="50" y1="95" x2="175" y2="95"/>
+                            <line x1="65" y1="78" x2="165" y2="78"/><line x1="60" y1="75" x2="35" y2="125"/>
+                            <line x1="110" y1="75" x2="110" y2="125"/><line x1="160" y1="75" x2="185" y2="125"/>
+                        </g>
+                        <!-- 3D Wireframe Cube -->
+                        <g stroke="#e879f9" stroke-width="1.8" fill="rgba(232,121,249,0.08)">
+                            <polygon points="88,45 125,35 155,48 118,60"/>
+                            <polygon points="88,45 118,60 118,98 88,82"/>
+                            <polygon points="118,60 155,48 155,86 118,98"/>
+                        </g>
+                        <!-- XYZ Axis Gizmo -->
+                        <g stroke-width="2">
+                            <line x1="168" y1="102" x2="168" y2="76" stroke="#4ade80"/>
+                            <line x1="168" y1="102" x2="192" y2="108" stroke="#f43f5e"/>
+                            <line x1="168" y1="102" x2="152" y2="116" stroke="#38bdf8"/>
+                        </g>
+                        <!-- Right Sidebar Panels -->
+                        <rect x="206" y="24" width="36" height="114" rx="3" fill="#10142c" stroke="#312e81"/>
+                        <line x1="212" y1="36" x2="236" y2="36" stroke="#6366f1" stroke-width="2"/>
+                        <line x1="212" y1="48" x2="232" y2="48" stroke="#475569" stroke-width="2"/>
+                        <line x1="212" y1="60" x2="236" y2="60" stroke="#475569" stroke-width="2"/>
+                    </g>
+
+                    <!-- Left: Neon Laptop -->
+                    <g transform="translate(22, 165)" filter="url(#neonGlow)">
+                        <polygon points="0,12 145,0 165,98 22,115" fill="#081226" stroke="#38bdf8" stroke-width="2"/>
+                        <polygon points="8,18 139,8 156,92 27,107" fill="#0b1d3a"/>
+                        <!-- Cube on laptop screen -->
+                        <g stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,0.12)">
+                            <polygon points="62,38 88,30 110,40 84,49"/>
+                            <polygon points="62,38 84,49 84,76 62,64"/>
+                            <polygon points="84,49 110,40 110,67 84,76"/>
+                        </g>
+                        <!-- Laptop Base -->
+                        <polygon points="22,115 165,98 250,126 112,152" fill="#0d1b36" stroke="#00f2fe" stroke-width="2"/>
+                        <polygon points="48,117 156,104 196,118 92,135" fill="#13294b" stroke="#38bdf8" stroke-width="1"/>
+                    </g>
+
+                    <!-- Right: Glowing Headphones -->
+                    <g transform="translate(990, 75)" filter="url(#neonGlow)">
+                        <path d="M22,95 C15,35 55,10 92,12 C132,14 156,48 148,102" fill="none" stroke="url(#screenStroke)" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M26,92 C20,40 56,18 92,20 C128,22 148,50 142,98" fill="none" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Left Earcup -->
+                        <ellipse cx="24" cy="102" rx="18" ry="28" transform="rotate(-12 24 102)" fill="#0f172a" stroke="#00f2fe" stroke-width="2.5"/>
+                        <ellipse cx="20" cy="102" rx="11" ry="20" transform="rotate(-12 20 102)" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+                        <!-- Right Earcup -->
+                        <ellipse cx="136" cy="104" rx="22" ry="32" transform="rotate(14 136 104)" fill="#171033" stroke="#a855f7" stroke-width="2.5"/>
+                        <ellipse cx="131" cy="104" rx="13" ry="22" transform="rotate(14 131 104)" fill="#0d091f" stroke="#ec4899" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- Bottom-Left: Sketchbook & Stylus -->
+                    <g transform="translate(72, 322)" filter="url(#neonGlow)">
+                        <polygon points="0,25 145,0 225,88 85,126" fill="#0d0f21" stroke="url(#screenStroke)" stroke-width="2"/>
+                        <!-- Spiral Rings -->
+                        <g stroke="#a855f7" stroke-width="2">
+                            <line x1="6" y1="33" x2="16" y2="31"/><line x1="16" y1="45" x2="26" y2="43"/>
+                            <line x1="27" y1="57" x2="37" y2="55"/><line x1="38" y1="70" x2="48" y2="68"/>
+                            <line x1="50" y1="83" x2="60" y2="81"/><line x1="62" y1="96" x2="72" y2="94"/>
+                        </g>
+                        <!-- Wireframe Sketches on Page -->
+                        <g stroke="#94a3b8" stroke-width="1.2" fill="none">
+                            <polygon points="55,32 88,24 112,38 78,48"/>
+                            <polygon points="55,32 78,48 78,74 55,58"/>
+                            <polygon points="78,48 112,38 112,64 78,74"/>
+                            <polygon points="105,72 138,62 162,78 128,88"/>
+                            <polygon points="105,72 128,88 128,110 105,94"/>
+                        </g>
+                        <!-- Stylus resting on sketchbook -->
+                        <line x1="175" y1="86" x2="235" y2="44" stroke="#00f2fe" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="175" y1="86" x2="235" y2="44" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Bottom-Left-Center: Pen Cup -->
+                    <g transform="translate(352, 292)" filter="url(#neonGlow)">
+                        <line x1="16" y1="35" x2="6" y2="6" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="26" y1="35" x2="26" y2="2" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="36" y1="35" x2="48" y2="8" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M6,32 H46 L42,76 C42,80 10,80 10,76 Z" fill="#130f2b" stroke="#ec4899" stroke-width="2"/>
+                        <ellipse cx="26" cy="32" rx="20" ry="5" fill="#1e1642" stroke="#f472b6" stroke-width="1.8"/>
+                    </g>
+
+                    <!-- Bottom-Center: Graphics Drawing Tablet -->
+                    <g transform="translate(442, 326)" filter="url(#neonGlow)">
+                        <polygon points="0,35 195,8 275,88 78,125" fill="#090d1f" stroke="url(#screenStroke)" stroke-width="2.2"/>
+                        <polygon points="48,36 185,18 248,82 110,108" fill="#0d132b" stroke="#38bdf8" stroke-width="1"/>
+                        <!-- Express Keys -->
+                        <rect x="24" y="44" width="12" height="8" rx="1" transform="rotate(-8 24 44)" fill="none" stroke="#64748b"/>
+                        <rect x="36" y="57" width="12" height="8" rx="1" transform="rotate(-8 36 57)" fill="none" stroke="#64748b"/>
+                        <rect x="48" y="70" width="12" height="8" rx="1" transform="rotate(-8 48 70)" fill="none" stroke="#64748b"/>
+                        <!-- Hovering Stylus -->
+                        <line x1="185" y1="54" x2="235" y2="-8" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="185" y1="54" x2="235" y2="-8" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Bottom-Right-Center: Audio Waveform & Mixer Faders -->
+                    <g transform="translate(745, 286)" filter="url(#neonGlow)">
+                        <!-- Waveform Box -->
+                        <rect x="0" y="0" width="235" height="46" rx="6" fill="#0d0a24" stroke="#8b5cf6" stroke-width="1.8"/>
+                        <path d="M12,23 L25,23 L30,16 L35,30 L42,10 L48,36 L55,6 L62,40 L70,12 L78,34 L86,8 L94,38 L102,14 L110,32 L118,5 L126,41 L134,11 L142,35 L150,9 L158,37 L166,15 L174,31 L182,12 L190,34 L198,18 L206,28 L214,23 L224,23" fill="none" stroke="#c084fc" stroke-width="2"/>
+                        <!-- Mixer Console -->
+                        <g transform="translate(15, 62) skewX(-16)">
+                            <rect x="0" y="0" width="185" height="92" rx="8" fill="#0a0e24" stroke="#6366f1" stroke-width="2"/>
+                            <line x1="35" y1="16" x2="35" y2="76" stroke="#334155" stroke-width="3"/>
+                            <rect x="27" y="42" width="16" height="10" rx="2" fill="#38bdf8"/>
+                            <line x1="72" y1="16" x2="72" y2="76" stroke="#334155" stroke-width="3"/>
+                            <rect x="64" y="26" width="16" height="10" rx="2" fill="#a855f7"/>
+                            <line x1="109" y1="16" x2="109" y2="76" stroke="#334155" stroke-width="3"/>
+                            <rect x="101" y="52" width="16" height="10" rx="2" fill="#ec4899"/>
+                            <line x1="146" y1="16" x2="146" y2="76" stroke="#334155" stroke-width="3"/>
+                            <rect x="138" y="34" width="16" height="10" rx="2" fill="#00f2fe"/>
+                        </g>
+                    </g>
+
+                    <!-- Bottom-Right: Glowing Task Checklist -->
+                    <g transform="translate(1002, 274) skewY(8)" filter="url(#neonGlow)">
+                        <rect x="0" y="0" width="155" height="118" rx="8" fill="#090d20" stroke="url(#screenStroke)" stroke-width="2"/>
+                        <!-- Row 1: TODO -->
+                        <rect x="14" y="16" width="11" height="11" rx="2" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+                        <polyline points="16,21 19,24 24,18" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+                        <text x="32" y="25" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="bold">TODO</text>
+                        <circle cx="138" cy="21" r="3" fill="#ff3b3b"/>
+                        <!-- Row 2: IN PROGRESS -->
+                        <rect x="14" y="42" width="11" height="11" rx="2" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                        <polyline points="16,47 19,50 24,44" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                        <text x="32" y="51" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="bold">IN PROGRESS</text>
+                        <circle cx="138" cy="47" r="3" fill="#fbbf24"/>
+                        <!-- Row 3: TESTING -->
+                        <rect x="14" y="68" width="11" height="11" rx="2" fill="none" stroke="#eab308" stroke-width="1.5"/>
+                        <polyline points="16,73 19,76 24,70" fill="none" stroke="#eab308" stroke-width="1.5"/>
+                        <text x="32" y="77" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="bold">TESTING</text>
+                        <circle cx="138" cy="73" r="3" fill="#22c55e"/>
+                        <!-- Row 4: DONE -->
+                        <rect x="14" y="94" width="11" height="11" rx="2" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+                        <polyline points="16,99 19,102 24,96" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+                        <text x="32" y="103" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="bold">DONE</text>
+                        <circle cx="138" cy="99" r="3" fill="#22c55e"/>
+                    </g>
+
+                    <!-- Bottom-Right Corner: Node Graph -->
+                    <g transform="translate(972, 412)" filter="url(#neonGlow)" stroke="#38bdf8" stroke-width="2.5" fill="#09132e">
+                        <line x1="15" y1="36" x2="68" y2="12"/><line x1="68" y1="12" x2="108" y2="42"/>
+                        <line x1="108" y1="42" x2="42" y2="46"/><line x1="42" y1="46" x2="112" y2="14"/>
+                        <circle cx="15" cy="36" r="7"/><circle cx="68" cy="12" r="7"/>
+                        <circle cx="108" cy="42" r="7"/><circle cx="42" cy="46" r="7"/>
+                        <circle cx="112" cy="14" r="7"/>
+                    </g>
+
+                    <!-- CENTER HERO LOGO: Faceted 3D Low-Poly "P" + "ixelLabs" -->
+                    <g transform="translate(328, 166)">
+                        <!-- 3D Cyan Extrusion & Outer Glow -->
+                        <g filter="url(#strongCyanGlow)">
+                            <path d="M-6,6 H62 C98,6 118,26 118,56 C118,86 98,106 62,106 H36 V146 H-6 Z M36,36 V74 H58 C74,74 82,66 82,56 C82,46 74,36 58,36 Z" fill="#062138" stroke="#00f2fe" stroke-width="4.5" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- Faceted Multi-Color Low-Poly Fill for the P -->
+                        <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.6">
+                            <!-- Top Left Red/Orange/Yellow -->
+                            <polygon points="0,10 36,10 22,42" fill="#ff1e1e"/>
+                            <polygon points="0,10 22,42 0,48" fill="#e60026"/>
+                            <polygon points="36,10 64,10 50,36 36,36" fill="#ff7300"/>
+                            <polygon points="22,42 36,10 36,36" fill="#ff4d00"/>
+                            <polygon points="64,10 98,20 74,42 50,36" fill="#ffc400"/>
+                            <polygon points="64,10 74,42 50,36" fill="#ffe600"/>
+                            <!-- Right Bowl Green/Emerald/Teal -->
+                            <polygon points="98,20 112,56 82,56 74,42" fill="#7be619"/>
+                            <polygon points="112,56 96,90 74,70 82,56" fill="#00c853"/>
+                            <polygon points="96,90 64,102 54,74 74,70" fill="#00bfa5"/>
+                            <polygon points="64,102 36,102 36,74 54,74" fill="#0091ea"/>
+                            <!-- Left Stem Magenta/Purple/Royal Blue -->
+                            <polygon points="0,48 22,42 36,74 0,78" fill="#ff007f"/>
+                            <polygon points="22,42 36,36 36,74" fill="#d500f9"/>
+                            <polygon points="0,78 36,74 20,108" fill="#8e24aa"/>
+                            <polygon points="36,74 36,102 20,108" fill="#5e35b1"/>
+                            <polygon points="0,78 20,108 0,140" fill="#3949ab"/>
+                            <polygon points="20,108 36,102 36,140 0,140" fill="#1e88e5"/>
+                        </g>
+
+                        <!-- Crisp Inner & Outer Cyan Bevel Highlight -->
+                        <path d="M0,10 H64 C98,10 112,28 112,56 C112,84 98,102 64,102 H36 V140 H0 Z M36,36 V74 H58 C74,74 82,66 82,56 C82,46 74,36 58,36 Z" fill="none" stroke="#70f8ff" stroke-width="2.2" stroke-linejoin="round"/>
+
+                        <!-- "ixelLabs" Typography -->
+                        <text x="132" y="102" fill="#ffffff" font-family="'Space Grotesk', 'Inter', sans-serif" font-weight="800" font-size="94" letter-spacing="-2">ixelLabs</text>
+
+                        <!-- Sub-tagline: CREATE • DESIGN • INSPIRE -->
+                        <text x="134" y="136" font-family="'Inter', sans-serif" font-weight="800" font-size="21" letter-spacing="2.2">
+                            <tspan fill="#ff3b3b">CREATE</tspan>
+                            <tspan fill="#94a3b8"> • </tspan>
+                            <tspan fill="#0ea5e9">DESIGN</tspan>
+                            <tspan fill="#94a3b8"> • </tspan>
+                            <tspan fill="#22c55e">INSPIRE</tspan>
+                        </text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                <button onclick="setFilter('All')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-400 text-slate-950 transition">All Games</button>
+                <button onclick="setFilter('Claude')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">Claude</button>
+                <button onclick="setFilter('Site123')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">Site123</button>
+                <button onclick="setFilter('HTML Code')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel text-slate-300 hover:text-white transition">HTML Code</button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+                <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="searchInput" oninput="renderGames()" placeholder="Search games or creators..." class="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+            </div>
+        </div>
+
+        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-2xl text-slate-400">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-1">No games found</h3>
+            <p class="text-sm text-slate-400">Try searching for something else or post a new game!</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 glass-panel py-6 text-center text-xs text-slate-500">
+        <p>PixelLabs Game Arcade • Built for creators everywhere.</p>
+    </footer>
+
+    <!-- Post Game Modal -->
+    <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel border border-cyan-400/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button onclick="closeModal('postModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2 class="font-display font-bold text-2xl text-white mb-1">Publish Your Game</h2>
+            <p class="text-xs text-slate-400 mb-6">Share your creation from Claude, Site123, or raw HTML code.</p>
+
+            <form id="postGameForm" onsubmit="handleGameSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Game Title</label>
+                    <input type="text" id="inputTitle" required placeholder="e.g. Cyber Jump" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Creator Name</label>
+                        <input type="text" id="inputAuthor" placeholder="Your Name" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Made With</label>
+                        <select id="inputPlatform" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="Claude">Claude</option>
+                            <option value="Site123">Site123</option>
+                            <option value="HTML Code">HTML Code</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+                    <textarea id="inputDesc" rows="2" placeholder="Briefly describe your game..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2">Game Emoji Icon</label>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="selectEmoji('🚀', this)" class="emoji-opt w-10 h-10 rounded-xl bg-cyan-500/20 border-2 border-cyan-400 text-xl flex items-center justify-center transition">🚀</button>
+                        <button type="button" onclick="selectEmoji('👾', this)" class="emoji-opt w-10 h-10 rounded-xl bg-slate-900 border border-white/10 text-xl flex items-center justify-center transition">👾</button>
+                        <button type="button" onclick="selectEmoji('⚔️', this)" class="emoji-opt w-10 h-10 rounded-xl bg-slate-900 border border-white/10 text-xl flex items-center justify-center transition">⚔️</button>
+                        <button type="button" onclick="selectEmoji('🔮', this)" class="emoji-opt w-10 h-10 rounded-xl bg-slate-900 border border-white/10 text-xl flex items-center justify-center transition">🔮</button>
+                        <button type="button" onclick="selectEmoji('🕹️', this)" class="emoji-opt w-10 h-10 rounded-xl bg-slate-900 border border-white/10 text-xl flex items-center justify-center transition">🕹️</button>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <div class="grid grid-cols-2 bg-slate-900 p-1 rounded-xl mb-3 border border-white/10">
+                        <button type="button" id="tabLink" onclick="switchInputMode('link')" class="py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition">Game Link</button>
+                        <button type="button" id="tabCode" onclick="switchInputMode('code')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Raw HTML Code</button>
+                    </div>
+
+                    <div id="urlInputGroup">
+                        <input type="url" id="inputUrl" placeholder="https://claude.ai/artifacts/... or https://site123.com/..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div id="codeInputGroup" class="hidden">
+                        <textarea id="inputCode" rows="4" placeholder="Paste complete <!DOCTYPE html> code here..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 hover:opacity-90 transition mt-2">
+                    Publish to Arcade
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Play Game Modal -->
+    <div id="playModal" class="fixed inset-0 z-50 hidden flex-col bg-black/95">
+        <div class="flex items-center justify-between px-6 py-4 glass-panel border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <span id="playerEmoji" class="text-2xl">🚀</span>
+                <div>
+                    <h2 id="playerTitle" class="font-display font-bold text-white text-base">Game Title</h2>
+                    <p id="playerMeta" class="text-xs text-slate-400">By Author</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a id="externalOpenBtn" href="#" target="_blank" class="hidden px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Open in New Tab</span>
+                </a>
+                <button onclick="closePlayer()" class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center hover:bg-rose-500/30 transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="iframeNotice" class="bg-cyan-500/10 border-b border-cyan-500/20 px-4 py-2 text-center text-xs text-cyan-300 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Some external sites (like Site123) may require opening in a new tab if they block embedded previews.</span>
+        </div>
+
+        <div class="flex-grow w-full relative">
+            <iframe id="gameIframe" class="w-full h-full border-0 bg-black"></iframe>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 glass-panel border border-cyan-400/30 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition duration-300 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-cyan-400"></i>
+        <span id="toastMessage" class="text-sm font-semibold text-white">Action successful!</span>
+    </div>
+
+    <script>
+        let inputMode = 'link';
+        let selectedEmoji = '🚀';
+        let currentFilter = 'All';
+
+        let samplePlayableCode = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Neon Star Catcher</title>\n  <style>\n    body { background: #05050f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; }\n    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; }\n  </style>\n</head>\n<body>\n  <h2>Neon Star Catcher</h2>\n  <p>Move mouse or touch to catch glowing orbs!</p>\n  <canvas id="gameCanvas" width="480" height="280"></canvas>\n  <script>\n    const canvas = document.getElementById("gameCanvas");\n    const ctx = canvas.getContext("2d");\n    let score = 0;\n    let p = { x: 240, y: 250, w: 50, h: 12 };\n    let o = { x: 100, y: 0, r: 10 };\n\n    window.addEventListener("mousemove", e => {\n      let rect = canvas.getBoundingClientRect();\n      p.x = e.clientX - rect.left - p.w/2;\n    });\n\n    function loop() {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n      ctx.fillStyle = "#00f2fe";\n      ctx.fillRect(p.x, p.y, p.w, p.h);\n\n      ctx.fillStyle = "#ec4899";\n      ctx.beginPath();\n      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);\n      ctx.fill();\n\n      o.y += 3;\n      if (o.y > canvas.height) {\n        o.y = 0;\n        o.x = Math.random() * 420 + 30;\n      }\n\n      if (o.y >= p.y && o.x >= p.x && o.x <= p.x + p.w) {\n        score++;\n        o.y = 0;\n        o.x = Math.random() * 420 + 30;\n      }\n\n      ctx.fillStyle = "#ffffff";\n      ctx.font = "bold 16px sans-serif";\n      ctx.fillText("Score: " + score, 16, 28);\n      requestAnimationFrame(loop);\n    }\n    loop();\n  <\/script>\n</body>\n</html>';
+
+        let samplePropellerCode = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Propeller Pursuit</title>\n  <style>\n    body { background: #07080f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; }\n    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; box-shadow: 0 0 20px rgba(0,242,254,0.3); }\n  </style>\n</head>\n<body>\n  <h2>Propeller Pursuit Flight</h2>\n  <p>Use Arrow Keys or A/D to steer your drone and dodge obstacles!</p>\n  <canvas id="droneCanvas" width="480" height="280"></canvas>\n  <script>\n    const canvas = document.getElementById("droneCanvas");\n    const ctx = canvas.getContext("2d");\n    let score = 0;\n    let drone = { x: 220, y: 220, w: 40, h: 40, speed: 5 };\n    let obstacle = { x: Math.random() * 400 + 40, y: -40, w: 35, h: 20, speed: 3 };\n    let keys = {};\n\n    window.addEventListener("keydown", e => keys[e.key] = true);\n    window.addEventListener("keyup", e => keys[e.key] = false);\n\n    function loop() {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n      if (keys["ArrowLeft"] || keys["a"]) drone.x -= drone.speed;\n      if (keys["ArrowRight"] || keys["d"]) drone.x += drone.speed;\n      if (drone.x < 0) drone.x = 0;\n      if (drone.x > canvas.width - drone.w) drone.x = canvas.width - drone.w;\n\n      obstacle.y += obstacle.speed;\n      if (obstacle.y > canvas.height) {\n        obstacle.y = -40;\n        obstacle.x = Math.random() * (canvas.width - 50) + 25;\n        score++;\n        obstacle.speed += 0.1;\n      }\n\n      if (drone.x < obstacle.x + obstacle.w && drone.x + drone.w > obstacle.x &&\n          drone.y < obstacle.y + obstacle.h && drone.y + drone.h > obstacle.y) {\n        score = 0;\n        obstacle.y = -40;\n        obstacle.speed = 3;\n      }\n\n      ctx.fillStyle = "#00f2fe";\n      ctx.fillRect(drone.x + 10, drone.y + 10, 20, 20);\n      ctx.fillStyle = "#ff2a2a";\n      ctx.fillRect(drone.x + 15, drone.y + 5, 10, 10);\n\n      ctx.fillStyle = "#ec4899";\n      ctx.fillRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h);\n\n      ctx.fillStyle = "#ffffff";\n      ctx.font = "bold 16px sans-serif";\n      ctx.fillText("Score: " + score, 16, 28);\n\n      requestAnimationFrame(loop);\n    }\n    loop();\n  <\/script>\n</body>\n</html>';
+
+        let games = [
+            {
+                id: '0',
+                title: 'Propeller Pursuit',
+                author: 'PixelLabs Team',
+                platform: 'HTML Code',
+                mode: 'code',
+                code: samplePropellerCode,
+                url: '',
+                description: 'High-speed drone racing and obstacle dodging arcade game created for PixelLabs.',
+                isCustomSvg: true,
+                likes: 42,
+                liked: true,
+                gradient: 'from-blue-600/10 to-cyan-500/10'
+            },
+            {
+                id: '1',
+                title: 'Neon Star Catcher',
+                author: 'PixelLabs Team',
+                platform: 'HTML Code',
+                mode: 'code',
+                code: samplePlayableCode,
+                url: '',
+                description: 'Catch falling neon energy orbs before they hit the bottom. Playable right inside the browser!',
+                emoji: '🚀',
+                likes: 24,
+                liked: false,
+                gradient: 'from-cyan-500/20 to-purple-600/20'
+            },
+            {
+                id: '2',
+                title: 'Dungeon Prompt Quest',
+                author: 'AlexCreates',
+                platform: 'Claude',
+                mode: 'link',
+                code: '',
+                url: 'https://claude.ai',
+                description: 'A text-and-grid RPG adventure generated with Claude Artifacts. Explore rooms and defeat pixel monsters.',
+                emoji: '⚔️',
+                likes: 18,
+                liked: false,
+                gradient: 'from-purple-500/20 to-pink-600/20'
+            },
+            {
+                id: '3',
+                title: 'Retro Arcade Hub',
+                author: 'SkylineStudios',
+                platform: 'Site123',
+                mode: 'link',
+                code: '',
+                url: 'https://www.site123.com',
+                description: 'Mini browser game collection hosted on Site123 featuring brick breaker and space dodge.',
+                emoji: '👾',
+                likes: 12,
+                liked: false,
+                gradient: 'from-emerald-500/20 to-cyan-600/20'
+            }
+        ];
+
+        const gradients = [
+            'from-cyan-500/20 to-purple-600/20',
+            'from-purple-500/20 to-pink-600/20',
+            'from-emerald-500/20 to-cyan-600/20',
+            'from-amber-500/20 to-rose-600/20'
+        ];
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.textContent = message;
+            iconEl.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400' 
+                : 'fa-solid fa-circle-check text-cyan-400';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchInputMode(mode) {
+            inputMode = mode;
+            const tabLink = document.getElementById('tabLink');
+            const tabCode = document.getElementById('tabCode');
+            const urlGroup = document.getElementById('urlInputGroup');
+            const codeGroup = document.getElementById('codeInputGroup');
+
+            if (mode === 'link') {
+                tabLink.className = 'py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition';
+                tabCode.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                urlGroup.classList.remove('hidden');
+                codeGroup.classList.add('hidden');
+            } else {
+                tabCode.className = 'py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition';
+                tabLink.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                codeGroup.classList.remove('hidden');
+                urlGroup.classList.add('hidden');
+            }
+        }
+
+        function selectEmoji(emoji, btnEl) {
+            selectedEmoji = emoji;
+            document.querySelectorAll('.emoji-opt').forEach(el => {
+                el.className = 'emoji-opt w-10 h-10 rounded-xl bg-slate-900 border border-white/10 text-xl flex items-center justify-center transition';
+            });
+            btnEl.className = 'emoji-opt w-10 h-10 rounded-xl bg-cyan-500/20 border-2 border-cyan-400 text-xl flex items-center justify-center transition';
+        }
+
+        function setFilter(platform) {
+            currentFilter = platform;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.includes(platform) || (platform === 'All' && btn.textContent.includes('All'))) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-400 text-slate-950 transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel text-slate-300 hover:text-white transition';
+                }
+            });
+            renderGames();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            setFilter('All');
+        }
+
+        function toggleLike(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            game.liked = !game.liked;
+            game.likes += game.liked ? 1 : -1;
+            renderGames();
+        }
+
+        function handleGameSubmit(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('inputTitle').value.trim();
+            const author = document.getElementById('inputAuthor').value.trim() || 'Anonymous Creator';
+            const platform = document.getElementById('inputPlatform').value;
+            const description = document.getElementById('inputDesc').value.trim() || 'A custom web game posted on PixelLabs.';
+            const url = document.getElementById('inputUrl').value.trim();
+            const code = document.getElementById('inputCode').value.trim();
+
+            if (!title) {
+                showToast('Please enter a game title!', true);
+                return;
+            }
+
+            if (inputMode === 'link' && !url) {
+                showToast('Please paste a valid game link!', true);
+                return;
+            }
+
+            if (inputMode === 'code' && !code) {
+                showToast('Please paste your HTML game code!', true);
+                return;
+            }
+
+            const newGame = {
+                id: Date.now().toString(),
+                title,
+                author,
+                platform,
+                mode: inputMode,
+                url: inputMode === 'link' ? url : '',
+                code: inputMode === 'code' ? code : '',
+                description,
+                emoji: selectedEmoji,
+                likes: 1,
+                liked: true,
+                gradient: gradients[games.length % gradients.length]
+            };
+
+            games.unshift(newGame);
+            document.getElementById('postGameForm').reset();
+            switchInputMode('link');
+            closeModal('postModal');
+            setFilter('All');
+            showToast(`"${title}" is now live in the arcade!`);
+        }
+
+        function playGame(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+
+            const iframe = document.getElementById('gameIframe');
+            const extBtn = document.getElementById('externalOpenBtn');
+            const notice = document.getElementById('iframeNotice');
+            const iconEl = document.getElementById('playerEmoji');
+            if (game.isCustomSvg) {
+                iconEl.innerHTML = `<div class="w-8 h-8 rounded-lg bg-[#05060b] p-0.5 flex items-center justify-center border border-cyan-400/30">${getPropellerSvg()}</div>`;
+            } else {
+                iconEl.textContent = game.emoji || '🚀';
+            }
+            document.getElementById('playerTitle').textContent = game.title;
+            document.getElementById('playerMeta').textContent = `By ${game.author} • Made with ${game.platform}`;
+
+            if (game.mode === 'code') {
+                iframe.removeAttribute('src');
+                iframe.srcdoc = game.code;
+                extBtn.classList.add('hidden');
+                notice.classList.add('hidden');
+            } else {
+                iframe.removeAttribute('srcdoc');
+                iframe.src = game.url;
+                extBtn.href = game.url;
+                extBtn.classList.remove('hidden');
+                notice.classList.remove('hidden');
+            }
+
+            openModal('playModal');
+        }
+
+        function closePlayer() {
+            const iframe = document.getElementById('gameIframe');
+            iframe.src = 'about:blank';
+            iframe.removeAttribute('srcdoc');
+            closeModal('playModal');
+        }
+
+        function getBadgeColor(platform) {
+            switch (platform) {
+                case 'Claude': return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                case 'Site123': return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+                case 'HTML Code': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+                default: return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+            }
+        }
+
+        function getPropellerSvg() {
+            return `<svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Hexagonal Shield -->
+                <polygon points="120,16 196,60 196,154 120,198 44,154 44,60" fill="#0d111a" stroke="#0066ff" stroke-width="6" stroke-linejoin="round"/>
+                <!-- Top & Bottom Shield Accent Stripes -->
+                <polygon points="120,24 156,45 148,54 120,38" fill="#ffcc00"/>
+                <polygon points="120,24 84,45 92,54 120,38" fill="#ffffff"/>
+                <polygon points="120,190 156,169 148,160 120,176" fill="#ffcc00"/>
+                <polygon points="120,190 84,169 92,160 120,176" fill="#ffffff"/>
+
+                <!-- Left Racing Flags (Red & Green) -->
+                <g>
+                    <path d="M48,76 C36,72 26,84 14,82 L22,94 L18,108 C30,108 38,98 52,100 Z" fill="#ff2a2a"/>
+                    <line x1="48" y1="74" x2="58" y2="106" stroke="#ff2a2a" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M82,84 C70,80 60,92 48,90 L54,108 C66,110 74,100 88,102 Z" fill="#10b981"/>
+                    <line x1="82" y1="82" x2="92" y2="114" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Right Racing Flags (Blue & Yellow) -->
+                <g>
+                    <path d="M192,76 C204,72 214,84 226,82 L218,94 L222,108 C210,108 202,98 188,100 Z" fill="#ffcc00"/>
+                    <line x1="192" y1="74" x2="182" y2="106" stroke="#ffcc00" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M158,84 C170,80 180,92 192,90 L186,108 C174,110 166,100 152,102 Z" fill="#0066ff"/>
+                    <line x1="158" y1="82" x2="148" y2="114" stroke="#0066ff" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Rotor Guards (4 Corners) -->
+                <circle cx="64" cy="54" r="24" fill="#090d16" stroke="#0066ff" stroke-width="5"/>
+                <circle cx="176" cy="54" r="24" fill="#090d16" stroke="#0066ff" stroke-width="5"/>
+                <circle cx="64" cy="156" r="24" fill="#090d16" stroke="#0066ff" stroke-width="5"/>
+                <circle cx="176" cy="156" r="24" fill="#090d16" stroke="#0066ff" stroke-width="5"/>
+
+                <!-- Drone Arms -->
+                <line x1="64" y1="54" x2="176" y2="156" stroke="#ff2a2a" stroke-width="11" stroke-linecap="round"/>
+                <line x1="64" y1="54" x2="176" y2="156" stroke="#0066ff" stroke-width="5" stroke-linecap="round"/>
+                <line x1="176" y1="54" x2="64" y2="156" stroke="#ff2a2a" stroke-width="11" stroke-linecap="round"/>
+                <line x1="176" y1="54" x2="64" y2="156" stroke="#0066ff" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Center Quadcopter Fuselage -->
+                <polygon points="112,68 128,68 138,98 132,144 108,144 102,98" fill="#0066ff" stroke="#090d16" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="112,68 117,68 112,98 114,132 108,132 102,98" fill="#ffffff"/>
+                <polygon points="128,68 123,68 128,98 126,132 132,132 138,98" fill="#ff2a2a"/>
+                <line x1="108" y1="132" x2="132" y2="132" stroke="#090d16" stroke-width="3"/>
+
+                <!-- 4 White Spinning Propeller Blades -->
+                <g fill="#ffffff" stroke="#090d16" stroke-width="2">
+                    <polygon points="36,68 92,40 96,44 40,72"/>
+                    <circle cx="64" cy="54" r="5"/>
+                    <polygon points="204,68 148,40 144,44 200,72"/>
+                    <circle cx="176" cy="54" r="5"/>
+                    <polygon points="36,142 92,170 96,166 40,138"/>
+                    <circle cx="64" cy="156" r="5"/>
+                    <polygon points="204,142 148,170 144,166 200,138"/>
+                    <circle cx="176" cy="156" r="5"/>
+                </g>
+            </svg>`;
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = games.filter(g => {
+                const matchesPlatform = currentFilter === 'All' || g.platform === currentFilter;
+                const matchesSearch = g.title.toLowerCase().includes(query) || 
+                                      g.author.toLowerCase().includes(query) ||
+                                      g.description.toLowerCase().includes(query);
+                return matchesPlatform && matchesSearch;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(game => {
+                const badgeClass = getBadgeColor(game.platform);
+                const heartClass = game.liked ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-slate-400';
+
+                const iconContent = game.isCustomSvg 
+                    ? `<div class="w-36 h-36 rounded-2xl bg-[#05060b] p-2 flex items-center justify-center transform group-hover:scale-105 transition duration-300">${getPropellerSvg()}</div>`
+                    : `<span class="text-6xl transform group-hover:scale-110 transition duration-300 drop-shadow-lg">${game.emoji}</span>`;
+
+                const card = document.createElement('div');
+                card.className = 'glass-panel glow-border rounded-2xl overflow-hidden flex flex-col justify-between transition duration-300 group';
+                card.innerHTML = `
+                    <div>
+                        <div class="h-44 bg-[#05060b] relative flex items-center justify-center border-b border-white/10 overflow-hidden p-3">
+                            ${iconContent}
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeClass}">
+                                ${game.platform}
+                            </span>
+                            ${game.mode === 'code' ? '<span class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] font-mono text-cyan-300 border border-cyan-400/30">▶ Instant Play</span>' : ''}
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex justify-between items-start gap-2 mb-1">
+                                <h3 class="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition line-clamp-1">${escapeHTML(game.title)}</h3>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">by <span class="text-slate-200 font-medium">${escapeHTML(game.author)}</span></p>
+                            <p class="text-sm text-slate-300/90 line-clamp-2 leading-relaxed">${escapeHTML(game.description)}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between">
+                        <button onclick="toggleLike('${game.id}')" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition">
+                            <i class="${heartClass}"></i>
+                            <span>${game.likes}</span>
+                        </button>
+
+                        <button onclick="playGame('${game.id}')" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-500/10 flex items-center gap-2 transition transform active:scale-95">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play Game</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGames();
+        });
+    </script>
+</body>
+</html>
