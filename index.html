@@ -97,7 +97,7 @@
     <header class="relative overflow-hidden border-b border-white/10 bg-[#05060b]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
             <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-purple-900/30 bg-[#03040a]">
-                <!-- Exact SVG Recreation of Banner_4.jpeg so it always renders in single-file mode -->
+                <!-- Custom SVG Illustration of Neon Developer Workspace -->
                 <svg viewBox="0 0 1200 480" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
@@ -539,9 +539,181 @@
         let selectedEmoji = '🚀';
         let currentFilter = 'All';
 
-        let samplePlayableCode = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Neon Star Catcher</title>\n  <style>\n    body { background: #05050f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; }\n    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; }\n  </style>\n</head>\n<body>\n  <h2>Neon Star Catcher</h2>\n  <p>Move mouse or touch to catch glowing orbs!</p>\n  <canvas id="gameCanvas" width="480" height="280"></canvas>\n  <script>\n    const canvas = document.getElementById("gameCanvas");\n    const ctx = canvas.getContext("2d");\n    let score = 0;\n    let p = { x: 240, y: 250, w: 50, h: 12 };\n    let o = { x: 100, y: 0, r: 10 };\n\n    window.addEventListener("mousemove", e => {\n      let rect = canvas.getBoundingClientRect();\n      p.x = e.clientX - rect.left - p.w/2;\n    });\n\n    function loop() {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n      ctx.fillStyle = "#00f2fe";\n      ctx.fillRect(p.x, p.y, p.w, p.h);\n\n      ctx.fillStyle = "#ec4899";\n      ctx.beginPath();\n      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);\n      ctx.fill();\n\n      o.y += 3;\n      if (o.y > canvas.height) {\n        o.y = 0;\n        o.x = Math.random() * 420 + 30;\n      }\n\n      if (o.y >= p.y && o.x >= p.x && o.x <= p.x + p.w) {\n        score++;\n        o.y = 0;\n        o.x = Math.random() * 420 + 30;\n      }\n\n      ctx.fillStyle = "#ffffff";\n      ctx.font = "bold 16px sans-serif";\n      ctx.fillText("Score: " + score, 16, 28);\n      requestAnimationFrame(loop);\n    }\n    loop();\n  <\/script>\n</body>\n</html>';
+        // Built-in playable game 1: Neon Star Catcher
+        const samplePlayableCode = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neon Star Catcher</title>
+  <style>
+    body { background: #05050f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; box-shadow: 0 0 25px rgba(0,242,254,0.25); }
+    h2 { margin: 0 0 6px; color: #00f2fe; }
+    p { margin: 0 0 12px; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Neon Star Catcher</h2>
+  <p>Move mouse or touch to catch glowing orbs!</p>
+  <canvas id="gameCanvas" width="480" height="320"></canvas>
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let score = 0;
+    let p = { x: 215, y: 285, w: 60, h: 12 };
+    let o = { x: 120, y: 0, r: 10, speed: 3.5 };
 
-        let samplePropellerCode = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Propeller Pursuit</title>\n  <style>\n    body { background: #07080f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; }\n    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; box-shadow: 0 0 20px rgba(0,242,254,0.3); }\n  </style>\n</head>\n<body>\n  <h2>Propeller Pursuit Flight</h2>\n  <p>Use Arrow Keys or A/D to steer your drone and dodge obstacles!</p>\n  <canvas id="droneCanvas" width="480" height="280"></canvas>\n  <script>\n    const canvas = document.getElementById("droneCanvas");\n    const ctx = canvas.getContext("2d");\n    let score = 0;\n    let drone = { x: 220, y: 220, w: 40, h: 40, speed: 5 };\n    let obstacle = { x: Math.random() * 400 + 40, y: -40, w: 35, h: 20, speed: 3 };\n    let keys = {};\n\n    window.addEventListener("keydown", e => keys[e.key] = true);\n    window.addEventListener("keyup", e => keys[e.key] = false);\n\n    function loop() {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n      if (keys["ArrowLeft"] || keys["a"]) drone.x -= drone.speed;\n      if (keys["ArrowRight"] || keys["d"]) drone.x += drone.speed;\n      if (drone.x < 0) drone.x = 0;\n      if (drone.x > canvas.width - drone.w) drone.x = canvas.width - drone.w;\n\n      obstacle.y += obstacle.speed;\n      if (obstacle.y > canvas.height) {\n        obstacle.y = -40;\n        obstacle.x = Math.random() * (canvas.width - 50) + 25;\n        score++;\n        obstacle.speed += 0.1;\n      }\n\n      if (drone.x < obstacle.x + obstacle.w && drone.x + drone.w > obstacle.x &&\n          drone.y < obstacle.y + obstacle.h && drone.y + drone.h > obstacle.y) {\n        score = 0;\n        obstacle.y = -40;\n        obstacle.speed = 3;\n      }\n\n      ctx.fillStyle = "#00f2fe";\n      ctx.fillRect(drone.x + 10, drone.y + 10, 20, 20);\n      ctx.fillStyle = "#ff2a2a";\n      ctx.fillRect(drone.x + 15, drone.y + 5, 10, 10);\n\n      ctx.fillStyle = "#ec4899";\n      ctx.fillRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h);\n\n      ctx.fillStyle = "#ffffff";\n      ctx.font = "bold 16px sans-serif";\n      ctx.fillText("Score: " + score, 16, 28);\n\n      requestAnimationFrame(loop);\n    }\n    loop();\n  <\/script>\n</body>\n</html>';
+    function updatePos(clientX) {
+      let rect = canvas.getBoundingClientRect();
+      let scaleX = canvas.width / rect.width;
+      p.x = (clientX - rect.left) * scaleX - p.w / 2;
+      if (p.x < 0) p.x = 0;
+      if (p.x > canvas.width - p.w) p.x = canvas.width - p.w;
+    }
+
+    window.addEventListener("mousemove", e => updatePos(e.clientX));
+    window.addEventListener("touchmove", e => {
+      if (e.touches[0]) updatePos(e.touches[0].clientX);
+    }, { passive: true });
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00f2fe";
+      ctx.beginPath();
+      ctx.roundRect(p.x, p.y, p.w, p.h, 6);
+      ctx.fill();
+
+      ctx.fillStyle = "#ec4899";
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      o.y += o.speed;
+      if (o.y > canvas.height) {
+        o.y = 0;
+        o.x = Math.random() * (canvas.width - 60) + 30;
+        o.speed = 3.5;
+        score = 0;
+      }
+
+      if (o.y + o.r >= p.y && o.y - o.r <= p.y + p.h && o.x >= p.x && o.x <= p.x + p.w) {
+        score++;
+        o.speed += 0.25;
+        o.y = 0;
+        o.x = Math.random() * (canvas.width - 60) + 30;
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("Score: " + score, 16, 28);
+      requestAnimationFrame(loop);
+    }
+    loop();
+  <\/script>
+</body>
+</html>`;
+
+        // Built-in playable game 2: Propeller Pursuit
+        const samplePropellerCode = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Propeller Pursuit</title>
+  <style>
+    body { background: #07080f; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+    canvas { background: #0b0f19; border: 2px solid #00f2fe; border-radius: 12px; display: block; margin: 10px auto; max-width: 100%; box-shadow: 0 0 25px rgba(0,242,254,0.3); }
+    h2 { margin: 0 0 6px; color: #00f2fe; }
+    p { margin: 0 0 12px; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Propeller Pursuit Flight</h2>
+  <p>Use Arrow Keys, A/D, or Drag to steer your drone and dodge gates!</p>
+  <canvas id="droneCanvas" width="480" height="320"></canvas>
+  <script>
+    const canvas = document.getElementById("droneCanvas");
+    const ctx = canvas.getContext("2d");
+    let score = 0;
+    let drone = { x: 220, y: 255, w: 40, h: 40, speed: 5.5 };
+    let obstacle = { x: Math.random() * 400 + 40, y: -40, w: 45, h: 18, speed: 3.5 };
+    let keys = {};
+    let propAngle = 0;
+
+    window.addEventListener("keydown", e => keys[e.key] = true);
+    window.addEventListener("keyup", e => keys[e.key] = false);
+    canvas.addEventListener("touchmove", e => {
+      if (e.touches[0]) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        drone.x = (e.touches[0].clientX - rect.left) * scaleX - drone.w / 2;
+      }
+    }, { passive: true });
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      propAngle += 0.4;
+
+      if (keys["ArrowLeft"] || keys["a"] || keys["A"]) drone.x -= drone.speed;
+      if (keys["ArrowRight"] || keys["d"] || keys["D"]) drone.x += drone.speed;
+      if (drone.x < 0) drone.x = 0;
+      if (drone.x > canvas.width - drone.w) drone.x = canvas.width - drone.w;
+
+      obstacle.y += obstacle.speed;
+      if (obstacle.y > canvas.height) {
+        obstacle.y = -40;
+        obstacle.x = Math.random() * (canvas.width - 60) + 10;
+        score++;
+        obstacle.speed += 0.2;
+      }
+
+      if (drone.x < obstacle.x + obstacle.w && drone.x + drone.w > obstacle.x &&
+          drone.y < obstacle.y + obstacle.h && drone.y + drone.h > obstacle.y) {
+        score = 0;
+        obstacle.y = -40;
+        obstacle.speed = 3.5;
+      }
+
+      // Draw Drone Arms & Rotors
+      ctx.strokeStyle = "#ff2a2a";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(drone.x + 6, drone.y + 6);
+      ctx.lineTo(drone.x + 34, drone.y + 34);
+      ctx.moveTo(drone.x + 34, drone.y + 6);
+      ctx.lineTo(drone.x + 6, drone.y + 34);
+      ctx.stroke();
+
+      // Spinning Blades
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      [[6,6], [34,6], [6,34], [34,34]].forEach(([ox, oy]) => {
+        ctx.beginPath();
+        ctx.arc(drone.x + ox, drone.y + oy, 7, propAngle, propAngle + Math.PI);
+        ctx.stroke();
+      });
+
+      // Fuselage
+      ctx.fillStyle = "#0066ff";
+      ctx.fillRect(drone.x + 13, drone.y + 10, 14, 20);
+      ctx.fillStyle = "#00f2fe";
+      ctx.fillRect(drone.x + 16, drone.y + 6, 8, 6);
+
+      // Obstacle
+      ctx.fillStyle = "#ec4899";
+      ctx.beginPath();
+      ctx.roundRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h, 6);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("Score: " + score, 16, 28);
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  <\/script>
+</body>
+</html>`;
 
         let games = [
             {
@@ -549,9 +721,9 @@
                 title: 'Propeller Pursuit',
                 author: 'PixelLabs Team',
                 platform: 'HTML Code',
-                mode: 'code',
-                code: samplePropellerCode,
-                url: '',
+                mode: 'link',
+                code: '',
+                url: 'https://mobiledeception.github.io/PropellerPursuit',
                 description: 'High-speed drone racing and obstacle dodging arcade game created for PixelLabs.',
                 isCustomSvg: true,
                 likes: 42,
@@ -901,10 +1073,16 @@
                             <span>${game.likes}</span>
                         </button>
 
-                        <button onclick="playGame('${game.id}')" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-500/10 flex items-center gap-2 transition transform active:scale-95">
-                            <i class="fa-solid fa-play"></i>
-                            <span>Play Game</span>
-                        </button>
+                        ${game.id === '0'
+                            ? `<a href="${escapeHTML(game.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-500/10 flex items-center gap-2 transition transform active:scale-95">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Game</span>
+                               </a>`
+                            : `<button onclick="playGame('${game.id}')" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-500/10 flex items-center gap-2 transition transform active:scale-95">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Game</span>
+                               </button>`
+                        }
                     </div>
                 `;
                 grid.appendChild(card);
